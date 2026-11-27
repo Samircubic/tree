@@ -1,10 +1,11 @@
 #ifndef MAIN_H
 #define MAIN_H
 
+#include <stdio.h>
+
 #define ARG_TREE int //TODO typedef
 
 const int       POISON          = -666;
-const char*     NAME_FILE_LOG   = "log/log.dot";
 
 typedef enum check
 {

@@ -3,6 +3,8 @@
 #include <assert.h>
 #include "main.h"
 
+static const char NAME_FILE_LOG[] = "tree.dot";
+
 //----------------------------------------------------------------------------------------
 
 int main ()
@@ -42,7 +44,11 @@ check_t pop_elem (tree_t* tree, ARG_TREE value)
 
     if (node_value != 0)
     {
-        if (node_value->parent->left == node_value)
+        if (node_value->parent == 0)
+        {
+            tree->node = 0;
+        }
+        else if (node_value->parent->left == node_value)
         {
             node_value->parent->left = 0;
         }
@@ -52,6 +58,7 @@ check_t pop_elem (tree_t* tree, ARG_TREE value)
         }
 
         dtor_elem (node_value);
+        tree->size--;
 
         return OK;
     }
@@ -63,7 +70,8 @@ check_t pop_elem (tree_t* tree, ARG_TREE value)
 
 node_t* walk_tree (node_t* node, ARG_TREE value)
 {
-    assert (node);
+    if (node == 0) return 0;
+    if (node->data == value && node->left == 0 && node->right == 0) return node;
 
     node_t* node_value = 0;
 
@@ -113,6 +121,7 @@ check_t push_elem (tree_t* tree, ARG_TREE value)
     }
 
     *node = new_elem (value);
+    tree->size++;
 
     if (last_node != 0)
     {
@@ -179,7 +188,7 @@ check_t dtor_elem (node_t* node)
 
 check_t check_tree (tree_t* tree)
 {
-    if (tree->node == 0) return ERROR;
+    if (tree == 0) return ERROR;
     if (tree->size < 0) return ERROR;
 
     return OK;
@@ -218,7 +227,7 @@ check_t dump_tree (tree_t* tree)
 
     fprintf (file, "{\n");
 
-    print_log_tree (tree->node, file);
+    if (tree->node != 0) print_log_tree (tree->node, file);
 
     fprintf (file, "}\n");
 
