@@ -20,12 +20,10 @@ int main ()
     push_elem (tree, 97);
     push_elem (tree, 1);
 
-    pop_elem (tree, 89);
+    pop_elem (tree, 78);
 
     print_tree (tree->node);
     printf ("\n");
-
-    dump_tree (tree);
 
     dump_tree (tree);
 
@@ -78,6 +76,7 @@ node_t* walk_tree (node_t* node, ARG_TREE value)
         else
         {
             node_value = walk_tree (node->left, value);
+            if (node_value != 0) return node_value;
         }
     }
 
@@ -225,6 +224,7 @@ check_t dump_tree (tree_t* tree)
 
     fprintf (file, "}\n");
 
+    fclose (file);
     return OK;
 }
 
@@ -232,7 +232,7 @@ check_t dump_tree (tree_t* tree)
 
 void print_log_settings (FILE* file)
 {
-    fprintf (file,  "rankdir=HR\n"
+    fprintf (file,  "rankdir=LR\n"
                     "bgcolor = \"#fccccc\"\n"
                     "node[color = \"#800000\", fontsize = 15]\n"
                     "edge[color = \"#800000\", fontsize = 20]\n"
